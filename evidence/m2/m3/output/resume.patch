@@ -1,0 +1,10 @@
+--- a/experiments/lighthouse/test_suite.py
++++ b/experiments/lighthouse/test_suite.py
+@@ -47,6 +47,7 @@
+             ("chat", "evidence", "simulated"),
+             ("ready", "connected", False),
+             ("ready", "attempts", 0),
++            ("ready", "attempts", True),
+             ("pins", "debug", "CANARY_private_key"),
+             ("cleanup", "clean", False),
+             ("survivor", "duration_ms", -1),

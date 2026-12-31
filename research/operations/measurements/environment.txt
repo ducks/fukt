@@ -1,0 +1,9 @@
+2026-12-31 local PATH review using which
+Linux x86_64
+/usr/bin/crontab
+/usr/bin/systemctl
+/usr/bin/ssh
+cron, claux and llm-mux unresolved on PATH
+Python 3.14.10
+git version 2.56.1
+rustc 1.100.1 (20ddd0171 2026-11-25)

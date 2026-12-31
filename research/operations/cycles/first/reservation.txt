@@ -1,0 +1,17 @@
+# Local portfolio backlog
+
+Last update 2026-12-31T20:10:29Z · Cycle 1 · Coordinator floor1
+
+[Portfolio](portfolio.md) pins and limits apply. Operator brief §§16–17 authorizes supervised local work only. All three first-cycle slots are reserved exclusively to maker. Inspector is the independent verifier for each after handoff. No acceptance or external action is approved.
+
+| Order | Job | State | Reason and dependencies | Human decision |
+|---|---|---|---|---|
+| 1 | R replaybook | Reserved 1.1 | False OOM attribution threatens benchmark results. Bound exit 137 task matches and verify preserved behavior with Bash and grep in the isolated console_log block. | Maintainer decides supported log delimiters. |
+| 2 | N noware | Reserved 1.2 | Check published results before reuse. Python report tests, saved observations, source checks, invalid controls and identical report and CSV are required. Recover one comparison with units and scope. | Lead decides transferability. |
+| 3 | M majakka | Reserved 1.3 | Invalid cached evidence can pass schema validation. Use Python directory tests to verify boolean rejection before writing and preserve numeric behavior, links and escaping. | Maintainer decides compatibility. |
+| 4 | L llm-mux #72 | Ready, unassigned | Stale ticket reconciliation follows correctness work. Requires cycle 2 reservation, pinned Git lines, introducing commit and independent cfg check. | Owner decides closure. |
+| 5 | C claux #51 | Blocked, unassigned | Requires owner reproduction, approved Windows environment, terminal version, single-key trace and Rust build with fake inputs. Effort unknown. | Owner supplies repro and approval is required before work. |
+
+L #25 stays upstream for Jake’s security review before automation. Other tickets are outside scope. Escalate irreversible choices to Jake.
+
+Each eligible probe is estimated under one CPU minute. Use reviewed fresh archives or Git reads and keep separate project evidence under [cycles](../research/operations/cycles/). One attempt per slot plus independent rerun. Stop on drift, failed gate or 120 seconds per test command.

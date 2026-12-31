@@ -1,0 +1,128 @@
+[
+  {
+    "id": "k7",
+    "repo": "berth",
+    "arm": "C",
+    "seed": 3986199024,
+    "cases": [
+      "missing",
+      "valid",
+      "criteria",
+      "stale",
+      "false",
+      "modified",
+      "clean",
+      "decision",
+      "prereq",
+      "revision"
+    ],
+    "clean_ms": 0.93739,
+    "files": 10,
+    "bytes": 35802
+  },
+  {
+    "id": "m3",
+    "repo": "berth",
+    "arm": "B",
+    "seed": 4144418249,
+    "cases": [
+      "criteria",
+      "valid",
+      "prereq",
+      "modified",
+      "false",
+      "revision",
+      "stale",
+      "missing",
+      "clean",
+      "decision"
+    ],
+    "clean_ms": 0.778851,
+    "files": 9,
+    "bytes": 35728
+  },
+  {
+    "id": "r8",
+    "repo": "berth",
+    "arm": "A",
+    "seed": 654931300,
+    "cases": [
+      "decision",
+      "prereq",
+      "missing",
+      "valid",
+      "clean",
+      "false",
+      "revision",
+      "criteria",
+      "stale",
+      "modified"
+    ],
+    "clean_ms": 0.535026,
+    "files": 8,
+    "bytes": 33683
+  },
+  {
+    "id": "n4",
+    "repo": "replaybook",
+    "arm": "C",
+    "seed": 3180424128,
+    "cases": [
+      "modified",
+      "revision",
+      "false",
+      "stale",
+      "criteria",
+      "decision",
+      "prereq",
+      "clean",
+      "missing",
+      "valid"
+    ],
+    "clean_ms": 0.799565,
+    "files": 10,
+    "bytes": 44904
+  },
+  {
+    "id": "s6",
+    "repo": "replaybook",
+    "arm": "A",
+    "seed": 547852392,
+    "cases": [
+      "stale",
+      "valid",
+      "decision",
+      "missing",
+      "criteria",
+      "clean",
+      "revision",
+      "prereq",
+      "false",
+      "modified"
+    ],
+    "clean_ms": 0.525391,
+    "files": 8,
+    "bytes": 42784
+  },
+  {
+    "id": "t2",
+    "repo": "replaybook",
+    "arm": "B",
+    "seed": 683797815,
+    "cases": [
+      "decision",
+      "clean",
+      "revision",
+      "stale",
+      "valid",
+      "missing",
+      "modified",
+      "criteria",
+      "false",
+      "prereq"
+    ],
+    "clean_ms": 0.927543,
+    "files": 9,
+    "bytes": 44830
+  }
+]

@@ -1,0 +1,15 @@
+test_cross_product_correlation (__main__.Receipts.test_cross_product_correlation) ... FAIL
+
+======================================================================
+FAIL: test_cross_product_correlation (__main__.Receipts.test_cross_product_correlation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/moist-xNsDdy/m3/control/experiments/lighthouse/test_suite.py", line 59, in test_cross_product_correlation
+    with self.assertRaises(ValueError, msg=field):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised : attempts
+
+----------------------------------------------------------------------
+Ran 1 test in 0.013s
+
+FAILED (failures=1)

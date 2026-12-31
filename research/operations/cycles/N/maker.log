@@ -1,0 +1,30 @@
+2026-12-31T20:11:28Z MIT license and scoped inputs reviewed. Pending independent and human review.
+e97f530c4907f2101bb7ee921e201eefe09aca64. Saved observations only. Nine manifest sources read as bytes, temporary report and CSV compared bytewise, negative controls within unittest.
+replay | timeout 120 python3 -m unittest -v deploy.test_report
+test_failed_control (deploy.test_report.Deployment.test_failed_control) ... ok
+test_invalid_time (deploy.test_report.Deployment.test_invalid_time) ... ok
+test_reject_incomplete_and_mixed (deploy.test_report.Deployment.test_reject_incomplete_and_mixed) ... ok
+test_replay (deploy.test_report.Deployment.test_replay) ... ok
+test_rollback (deploy.test_report.Deployment.test_rollback) ... ok
+test_sources (deploy.test_report.Deployment.test_sources) ... ok
+test_wrong_config (deploy.test_report.Deployment.test_wrong_config) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.018s
+
+OK
+exit=0 elapsed=0.081s
+calculation | timeout 120 python3 -c '
+import json
+rows = list(map(json.loads,open("deploy/results/trials.jsonl")))
+for lane in ["switch","remote"]:
+    ns = sorted(r["deploy"]["elapsed_ns"] for r in rows if r["phase"]=="repeat" and r["lane"]==lane)
+    assert len(ns)==3
+    print(lane, ns, "median ms", ns[1]/1e6)
+'
+
+switch [2940837452, 3032624537, 3490946754] median ms 3032.624537
+remote [3597011910, 3886341420, 4417664255] median ms 3886.34142
+exit=0 elapsed=0.024s
+Unchanged deployment before invocation, one prebuilt two-vCPU NixOS target, remote includes SSH dispatch. Compare REPORT.md Deployment time > Unchanged. No live measurement or claim of transfer.
+Matches published 3032.62 ms local and 3886.34 ms remote, difference of medians 853.72 ms.

@@ -1,0 +1,22 @@
+    def test_mixed_cost_coverage(self):
+        for cost in [0.125, 0.0, None]:
+            with self.subTest(cost=cost):
+                client = FakeClient()
+                original = client.request
+                
+                def mock_request(path, body=None):
+                    response = original(path, body)
+                    if body and response.get('status') == 'ok':
+                        usage = response.get('data', {}).get('usage', {})
+                        if cost is not None:
+                            usage['cost'] = cost
+                        elif cost == 0.0:
+                            del usage['cost']
+                        else:  # cost is None
+                            usage.pop('cost', None)
+                    return response
+                
+                client.request = mock_request
+                report = collect(client, 'unknown/target', live=True)
+                self.assertEqual(report['reported_cost'], 0.125 if cost == 0.125 else 0.0)
+                self.assertEqual(report['cost_reported_requests'], 2 if cost == 0.125 else 1)

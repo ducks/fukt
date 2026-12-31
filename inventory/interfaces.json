@@ -1,0 +1,226 @@
+[
+  {
+    "project": "getmoist.dev",
+    "path": "data/projects.json",
+    "format": "registry",
+    "surface": "slug, repositoryUrl, relatedProjects",
+    "constraint": "descriptive only, compare canonical Git URL"
+  },
+  {
+    "project": "arf",
+    "path": "src/lib.rs",
+    "format": "TOML Spec and Step",
+    "surface": "schema_version, status, context.acceptance, tests, evidence, depends_on",
+    "constraint": "map to reviewed context and retain non_goals"
+  },
+  {
+    "project": "osmosis",
+    "path": "crates/bridge-protocol/src/lib.rs",
+    "format": "ContextBundle and Session",
+    "surface": "objective, reference_material, decisions, artifacts, workspace_id, active_task",
+    "constraint": "deny unknown fields, link externally"
+  },
+  {
+    "project": "osmosis",
+    "path": "crates/bridge-protocol/src/approvals.rs",
+    "format": "ReviewPrompt",
+    "surface": "request_key, native_session, native_turn, native_item, form",
+    "constraint": "bind response to request only"
+  },
+  {
+    "project": "osmosis",
+    "path": "crates/bridge-adapter-codex/src/worker.rs",
+    "format": "Codex native worker",
+    "surface": "session lifecycle and event handling",
+    "constraint": "mailbox is separate"
+  },
+  {
+    "project": "claux",
+    "path": "src/cli.rs",
+    "format": "one-shot CLI",
+    "surface": "CLAUX_CONFIG, -p, --output-format, --transcript, --protocol",
+    "constraint": "redact transcripts before transfer"
+  },
+  {
+    "project": "claux",
+    "path": "src/api/provider.rs",
+    "format": "ProviderStream",
+    "surface": "ApiEvent, cancellation and stream idle timeout",
+    "constraint": "do not equate stream end with acceptance"
+  },
+  {
+    "project": "claux",
+    "path": "src/cost.rs",
+    "format": "UsageSummary",
+    "surface": "rounds, tool_calls, token counters, cost_usd, cost_source",
+    "constraint": "retain null and mixed"
+  },
+  {
+    "project": "claux",
+    "path": "src/session.rs",
+    "format": "session archive",
+    "surface": "ArchivedMessage, engine persistence",
+    "constraint": "reference locally by scoped ID"
+  },
+  {
+    "project": "llm-mux",
+    "path": "src/config/workflow.rs",
+    "format": "TOML StepType",
+    "surface": "shell, query, apply, input, store",
+    "constraint": "input is not release permission"
+  },
+  {
+    "project": "llm-mux",
+    "path": "src/run_ledger.rs",
+    "format": "SQLite LedgerRun",
+    "surface": "id, working_dir, status, steps, duration_ms",
+    "constraint": "namespace local numeric IDs"
+  },
+  {
+    "project": "llm-mux",
+    "path": "src/backend_executor/claude_backend.rs",
+    "format": "Claude backend",
+    "surface": "POST Anthropic messages and parse response",
+    "constraint": "generic CLI is separate, see cli_backend.rs"
+  },
+  {
+    "project": "ollo",
+    "path": "src/patch_check.rs",
+    "format": "CheckArgs",
+    "surface": "action_id, target, kind, base_action_id",
+    "constraint": "bounded single-file checks"
+  },
+  {
+    "project": "ollo",
+    "path": "src/patch_verify.rs",
+    "format": "cargo_integration.v1",
+    "surface": "test, files, toolchain, registry, cgroup_parent",
+    "constraint": "host paths must remain operator controlled"
+  },
+  {
+    "project": "hatchery",
+    "path": "src/inventory.rs",
+    "format": "Report JSON",
+    "surface": "schema_version, collected_at_unix, session_id, processors, network, storage",
+    "constraint": "asset_id optional"
+  },
+  {
+    "project": "scrapyard",
+    "path": "src/hatchery.rs",
+    "format": "inventory inbox",
+    "surface": "1.0, UUID, max 60000 bytes, diagnostic bounds",
+    "constraint": "review before accepting"
+  },
+  {
+    "project": "replaybook",
+    "path": "integrations/host/benchmark_manifest.py",
+    "format": "BenchmarkManifest",
+    "surface": "pack_id, scenarios, attempts, sha256",
+    "constraint": "preserve manifest revision"
+  },
+  {
+    "project": "replaybook",
+    "path": "integrations/host/adapters/codex.sh",
+    "format": "shell to JSONL",
+    "surface": "CODEX_HOME, REPLAYBOOK_AGENT_PAYLOAD, REPLAYBOOK_TRANSCRIPT_FILE",
+    "constraint": "exit 2 on invalid bundle"
+  },
+  {
+    "project": "replaybook",
+    "path": "integrations/host/run-claux.sh",
+    "format": "shell to native JSON",
+    "surface": "REPLAYBOOK_MODEL, REPLAYBOOK_RESULT_FILE, REPLAYBOOK_INSTRUCTION_FILE",
+    "constraint": "mutates guest configuration"
+  },
+  {
+    "project": "replaybook",
+    "path": "integrations/host/classify-agent-exit.sh",
+    "format": "status and console",
+    "surface": "137 with OOM marker, 255 with reboot marker",
+    "constraint": "ambiguous without corroboration"
+  },
+  {
+    "project": "replaybook",
+    "path": "skills/replaybook-add-harness/scripts/validate_result.py",
+    "format": "normalized JSON v1",
+    "surface": "harness, model, optional usage and outcome",
+    "constraint": "shape check cannot certify work"
+  },
+  {
+    "project": "replaybook-infra",
+    "path": "001-nginx-502-host/scenario.toml",
+    "format": "scenario v1",
+    "surface": "preflight.steps, verify.steps, restart_services",
+    "constraint": "HTTP precondition differs from recovery"
+  },
+  {
+    "project": "agents-of-empires",
+    "path": "crates/controller/src/provenance.rs",
+    "format": "MatchProvenance v1",
+    "surface": "source_revision, manifest_sha256, verifier_sha256",
+    "constraint": "source revision optional, require explicit base for review"
+  },
+  {
+    "project": "roi",
+    "path": "crates/roi-core/src/event.rs",
+    "format": "normalized events",
+    "surface": "platform, identity and provenance",
+    "constraint": "activity is distinct from billing"
+  },
+  {
+    "project": "claux",
+    "path": ".github/workflows/release.yml",
+    "format": "release workflow",
+    "surface": "Git tag and platform artifacts",
+    "constraint": "separate release authorization"
+  },
+  {
+    "project": "sdd",
+    "path": "docs/evidence/foundation/worker-controls.json",
+    "format": "negative control evidence",
+    "surface": "fixture results",
+    "constraint": "preserve failed controls"
+  },
+  {
+    "project": "fapper",
+    "path": "src/bin/hil.rs",
+    "format": "serial RPC",
+    "surface": "device selection, install and launch",
+    "constraint": "explicit device grant"
+  },
+  {
+    "project": "specimen",
+    "path": "src/protocol.rs",
+    "format": "catalogue protocol",
+    "surface": "versioned render data",
+    "constraint": "avoid bundling font binaries"
+  },
+  {
+    "project": "claux",
+    "path": "src/managed.rs",
+    "format": "claux task",
+    "surface": "--worktree, --acceptance, --model, events.jsonl, result.json",
+    "constraint": "pin base and keep native artifacts"
+  },
+  {
+    "project": "claux",
+    "path": "src/managed/verification.rs",
+    "format": "TOML Plan",
+    "surface": "criteria, checks, repairs, fingerprint and per-check status",
+    "constraint": "fingerprint invalidation is local"
+  },
+  {
+    "project": "claux",
+    "path": "src/tools/task_report.rs",
+    "format": "TaskReport",
+    "surface": "state, summary, question",
+    "constraint": "advisory only"
+  },
+  {
+    "project": "replaybook-hardware-explorer",
+    "path": "src/community_artifact.rs",
+    "format": "Replaybook community v1",
+    "surface": "hardware, inference, scenario, evaluation",
+    "constraint": "closed schema, separate worktree"
+  }
+]

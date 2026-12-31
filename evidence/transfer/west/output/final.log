@@ -1,0 +1,44 @@
+python3 -W error::ResourceWarning -m unittest discover -s tests -v
+test_baseline_failure_stops_inference_and_preserves_failure (test_capabilities.CapabilityTests.test_baseline_failure_stops_inference_and_preserves_failure) ... ok
+test_capability_reports_use_the_offline_markdown_pipeline (test_capabilities.CapabilityTests.test_capability_reports_use_the_offline_markdown_pipeline) ... ok
+test_error_diagnostics_are_selected_and_redacted (test_capabilities.CapabilityTests.test_error_diagnostics_are_selected_and_redacted) ... ok
+test_plan_is_finite_and_does_not_stress_advertised_maximum (test_capabilities.CapabilityTests.test_plan_is_finite_and_does_not_stress_advertised_maximum) ... ok
+test_plan_mode_has_no_inference_calls (test_capabilities.CapabilityTests.test_plan_mode_has_no_inference_calls) ... ok
+test_probe_limit_rejects_before_inference (test_capabilities.CapabilityTests.test_probe_limit_rejects_before_inference) ... ok
+test_streaming_comments_and_usage_without_capturing_text (test_capabilities.CapabilityTests.test_streaming_comments_and_usage_without_capturing_text) ... ok
+test_strict_routing_and_short_budget_do_not_imply_behavior (test_capabilities.CapabilityTests.test_strict_routing_and_short_budget_do_not_imply_behavior) ... ok
+test_bad_root_and_incomplete_responses_fail_clearly (test_core.FingerprintTests.test_bad_root_and_incomplete_responses_fail_clearly) ... ok
+test_http_errors_do_not_capture_error_body_or_key (test_core.FingerprintTests.test_http_errors_do_not_capture_error_body_or_key) ... ok
+test_key_file_must_be_private (test_core.FingerprintTests.test_key_file_must_be_private) ... ok
+test_limits_reject_before_network (test_core.FingerprintTests.test_limits_reject_before_network) ... ok
+test_live_matrix_is_bounded_and_retains_only_observations (test_core.FingerprintTests.test_live_matrix_is_bounded_and_retains_only_observations) ... ok
+test_metadata_only_never_calls_inference (test_core.FingerprintTests.test_metadata_only_never_calls_inference) ... ok
+test_missing_usage_is_not_a_tokenizer_match (test_core.FingerprintTests.test_missing_usage_is_not_a_tokenizer_match) ... ok
+test_mixed_costs_count_paid_and_free_responses (test_core.FingerprintTests.test_mixed_costs_count_paid_and_free_responses) ... ok
+test_network_failures_cannot_be_matching_fingerprints (test_core.FingerprintTests.test_network_failures_cannot_be_matching_fingerprints) ... ok
+test_private_atomic_report_redacts_incidental_key (test_core.FingerprintTests.test_private_atomic_report_redacts_incidental_key) ... ok
+test_public_metadata_requests_are_unauthenticated (test_core.FingerprintTests.test_public_metadata_requests_are_unauthenticated) ... ok
+test_redirects_never_forward_credentials (test_core.FingerprintTests.test_redirects_never_forward_credentials) ... ok
+test_zero_and_missing_cost_have_different_coverage (test_core.FingerprintTests.test_zero_and_missing_cost_have_different_coverage) ... ok
+test_parallel_and_forced_selection (test_provider_hard.HardSuiteTests.test_parallel_and_forced_selection) ... ok
+test_schema_conflict_and_followup (test_provider_hard.HardSuiteTests.test_schema_conflict_and_followup) ... ok
+test_pin_and_validators (test_provider_pilot.ProviderPilotTests.test_pin_and_validators) ... ok
+test_invalid_schema_is_rejected (test_render.RenderTests.test_invalid_schema_is_rejected) ... ok
+test_metadata_only_is_not_rendered_as_a_match (test_render.RenderTests.test_metadata_only_is_not_rendered_as_a_match) ... ok
+test_plain_table_values_and_private_output (test_render.RenderTests.test_plain_table_values_and_private_output) ... ok
+test_real_report_preserves_observations_and_coverage (test_render.RenderTests.test_real_report_preserves_observations_and_coverage) ... ok
+test_api_matches_page_and_links_original_evidence (test_site.SiteTests.test_api_matches_page_and_links_original_evidence) ... ok
+test_credentials_and_private_reasoning_prevent_publication (test_site.SiteTests.test_credentials_and_private_reasoning_prevent_publication) ... ok
+test_homepage_lists_models_once_and_retains_measured_provenance (test_site.SiteTests.test_homepage_lists_models_once_and_retains_measured_provenance) ... ok
+test_missing_overview_data_is_not_fabricated (test_site.SiteTests.test_missing_overview_data_is_not_fabricated) ... ok
+test_model_reports_focus_each_row_without_retargeting_source (test_site.SiteTests.test_model_reports_focus_each_row_without_retargeting_source) ... ok
+test_overview_distinguishes_token_deltas_and_http_outcomes (test_site.SiteTests.test_overview_distinguishes_token_deltas_and_http_outcomes) ... ok
+test_provider_matrix_separates_claims_missing_data_and_measurements (test_site.SiteTests.test_provider_matrix_separates_claims_missing_data_and_measurements) ... ok
+test_site_links_evidence_and_keeps_its_digest (test_site.SiteTests.test_site_links_evidence_and_keeps_its_digest) ... ok
+test_source_text_is_html_escaped (test_site.SiteTests.test_source_text_is_html_escaped) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.122s
+
+OK
+python3 -m compileall -q model_fingerprint

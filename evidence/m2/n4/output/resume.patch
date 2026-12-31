@@ -1,0 +1,10 @@
+--- a/integrations/host/test-host-native.sh
++++ b/integrations/host/test-host-native.sh
+@@ -308,6 +308,7 @@
+ 
+ printf '%s\n' 'oom-kill:constraint=NONE,task=codex,pid=42' >"$console_log"
+ [[ "$("$script_dir/classify-agent-exit.sh" 137 "$console_log")" == "guest_out_of_memory" ]]
++[[ -z "$("$script_dir/classify-agent-exit.sh" 255 "$console_log")" ]]
+ 
+ probe_dir="$(mktemp -d)"
+ probe_server_pid=""

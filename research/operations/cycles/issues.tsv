@@ -1,0 +1,17 @@
+https://github.com/ducks/claux/issues/51	Windows TUI: arrow keys move selection two rows per press
+https://github.com/ducks/llm-mux/issues/80	Template engine doesn't support default values for workflow args
+https://github.com/ducks/llm-mux/issues/75	Add test coverage for stderr read errors
+https://github.com/ducks/llm-mux/issues/74	Fix or remove unreliable read error test
+https://github.com/ducks/llm-mux/issues/72	Fix cross-platform compatibility in test_wait_for_child_output_no_pipes
+https://github.com/ducks/llm-mux/issues/70	Document breaking API change in VerifyError::OutputError
+https://github.com/ducks/llm-mux/issues/65	Consider consolidating cli_backend.rs process management
+https://github.com/ducks/llm-mux/issues/64	Add direct unit tests for wait_for_child_output
+https://github.com/ducks/llm-mux/issues/58	Implement timeout support for Query and Apply steps
+https://github.com/ducks/llm-mux/issues/53	Extend timeout protection to Query and Apply steps
+https://github.com/ducks/llm-mux/issues/37	Consider using fixed byte count instead of line count in deadlock test
+https://github.com/ducks/llm-mux/issues/25	Auto-escape template values in shell steps
+https://github.com/ducks/llm-mux/issues/18	Add timeout or kill child on read failure in shell steps
+https://github.com/ducks/llm-mux/issues/17	Document SIGKILL-only shutdown when signal handling unavailable
+https://github.com/ducks/llm-mux/issues/8	[Debt] Apply and Input step types return placeholder strings
+https://github.com/ducks/llm-mux/issues/7	[Debt] Widespread #![allow(dead_code)] suppression masks unused code
+https://github.com/ducks/llm-mux/issues/6	[Perf] Triple allocation in parallel output aggregation

@@ -1,0 +1,77 @@
+Cycle 1 / Inspector / R
+Independent local rerun from Fukt root. Reviewed pinned MIT license, file modes, fixture data, test bodies and dependencies before execution. No maker logs used.
+Bash commands
+set -euo pipefail
+umask 077
+date -u --iso-8601=ns
+test "$(git -C ../replaybook rev-parse HEAD)" = 7fa02fc692345c3e6e9b2c150ea3a9fd5daf9dce
+tmp=$(mktemp -d /tmp/inspect-R.XXXXXXXX)
+echo "$tmp"
+git -C ../replaybook archive 7fa02fc692345c3e6e9b2c150ea3a9fd5daf9dce LICENSE integrations/host/classify-agent-exit.sh integrations/host/test-host-native.sh | tar -xf - -C "$tmp"
+cd "$tmp"
+export TMPDIR="$PWD"
+unset PYTHONPATH PYTHONOPTIMIZE BASH_ENV
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+echo "69f243add9d75ce61fa7899f6a6787c30822cadf0540cc0d18b82030effafd64  $OLDPWD/research/operations/cycles/R/change.patch" | sha256sum -c -
+git apply --check "$OLDPWD/research/operations/cycles/R/change.patch"
+git apply "$OLDPWD/research/operations/cycles/R/change.patch"
+export script_dir="$PWD/integrations/host"
+sed -n '296,318p' "$script_dir/test-host-native.sh" >block
+time timeout 120 bash -eu -o pipefail block
+echo 'isolated console_log passed'
+time timeout 120 bash -eu -o pipefail <<'EDGES'
+check() {
+  printf '%s\n' "$2" >console
+  answer=$("$script_dir/classify-agent-exit.sh" "$1" console)
+  printf '%s %q -> %q\n' "$1" "$2" "$answer"
+  [[ "$answer" == "$3" ]]
+}
+for agent in claux codex opencode; do
+  check 137 "oom-kill:task=$agent"$'\r' guest_out_of_memory
+  check 137 "Out of memory: Killed process 42 ($agent)" guest_out_of_memory
+  check 137 "oom-kill: foo,task=$agent worker,pid=1" ''
+  check 137 "oom-kill: foo,other_task=$agent,pid=1" ''
+  check 143 "oom-kill:task=$agent,pid=1" ''
+done
+check 255 'systemd-shutdown[1]: Rebooting.' agent_rebooted_host
+EDGES
+date -u --iso-8601=ns
+
+Output
+2026-12-31T20:12:23,512764550+00:00
+/tmp/inspect-R.7vLcKPvb
+/home/urho/dev/fukt/research/operations/cycles/R/change.patch: OK
+
+real	0m0.066s
+user	0m0.032s
+sys	0m0.033s
+isolated console_log passed
+137 $'oom-kill:task=claux\r' -> guest_out_of_memory
+137 Out\ of\ memory:\ Killed\ process\ 42\ \(claux\) -> guest_out_of_memory
+137 oom-kill:\ foo\,task=claux\ worker\,pid=1 -> ''
+137 oom-kill:\ foo\,other_task=claux\,pid=1 -> ''
+143 oom-kill:task=claux\,pid=1 -> ''
+137 $'oom-kill:task=codex\r' -> guest_out_of_memory
+137 Out\ of\ memory:\ Killed\ process\ 42\ \(codex\) -> guest_out_of_memory
+137 oom-kill:\ foo\,task=codex\ worker\,pid=1 -> ''
+137 oom-kill:\ foo\,other_task=codex\,pid=1 -> ''
+143 oom-kill:task=codex\,pid=1 -> ''
+137 $'oom-kill:task=opencode\r' -> guest_out_of_memory
+137 Out\ of\ memory:\ Killed\ process\ 42\ \(opencode\) -> guest_out_of_memory
+137 oom-kill:\ foo\,task=opencode\ worker\,pid=1 -> ''
+137 oom-kill:\ foo\,other_task=opencode\,pid=1 -> ''
+143 oom-kill:task=opencode\,pid=1 -> ''
+255 systemd-shutdown\[1\]:\ Rebooting. -> agent_rebooted_host
+
+real	0m0.065s
+user	0m0.031s
+sys	0m0.034s
+2026-12-31T20:12:23,659165520+00:00
+exit=0
+
+Scope and security
+Only the two nominated host files changed inside a private copy. Static grep treats the synthetic logs as data. No host suite, probe, network or guest ran.
+Acceptance evidence
+The isolated block and 16 extra cases passed. Exact agents, CRLF endings, killed-process messages and reboot behavior survived. Agent suffixes, other field names and unrelated statuses produced no false attribution in these cases.
+Gap and disposition
+Recommend maintainer review. The regex assumes a comma or optional whitespace through line end after the agent. A space followed by pid= without a comma would be rejected. Whitespace before task= can also occur in free text. Synthetic lines cannot establish coverage of real logs. Maintainer decides delimiter support. No acceptance or upstream change.

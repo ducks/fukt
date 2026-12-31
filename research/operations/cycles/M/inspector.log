@@ -1,0 +1,37 @@
+Cycle 1 / Inspector / M
+Independent local rerun from Fukt root. Reviewed pinned MIT license, file modes, fixture data, test bodies and dependencies before execution. No maker logs used.
+Bash commands
+set -euo pipefail
+umask 077
+date -u --iso-8601=ns
+test "$(git -C ../majakka rev-parse HEAD)" = 656500bb466fb5c6604c68aca0f1d76b66528d24
+tmp=$(mktemp -d /tmp/inspect-M.XXXXXXXX)
+echo "$tmp"
+git -C ../majakka archive 656500bb466fb5c6604c68aca0f1d76b66528d24 LICENSE scripts/directory.py scripts/test_directory.py | tar -xf - -C "$tmp"
+cd "$tmp"
+export TMPDIR="$PWD"
+unset PYTHONPATH PYTHONOPTIMIZE BASH_ENV
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+echo "4d8a35da9d01ab3d719a90ad6be6982a596095f63fdf2c11dc3db91d23091f9b  $OLDPWD/research/operations/cycles/M/change.patch" | sha256sum -c -
+git apply --check "$OLDPWD/research/operations/cycles/M/change.patch"
+git apply "$OLDPWD/research/operations/cycles/M/change.patch"
+time timeout 120 python3 scripts/test_directory.py
+date -u --iso-8601=ns
+
+Output
+2026-12-31T20:12:33,560944641+00:00
+/tmp/inspect-M.gOW6TBuM
+/home/urho/dev/fukt/research/operations/cycles/M/change.patch: OK
+
+real	0m0.036s
+user	0m0.035s
+sys	0m0.001s
+2026-12-31T20:12:33,608931056+00:00
+exit=0
+
+Scope and security
+Only the two nominated scripts changed in a private copy. The test used temporary local HTML files and assertions enabled. Escaping, local links and content security policy remain unchanged. No browser or network ran.
+Acceptance evidence
+The script exited zero. Both Python boolean values corresponding to JSON true and false raise ValueError before directory creation. The Rust producer emits numeric 1. Integer 1 and float 1.0 produced identical listing pages. Index and return links, script tag escaping and contract path assertions passed.
+Gap and disposition
+Recommend maintainer review for compatibility. Tests exercise render directly with a single listing. CLI parsing and malformed nested records remain outside coverage. No acceptance or upstream change.

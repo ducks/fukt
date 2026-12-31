@@ -1,0 +1,20 @@
+++ mktemp
++ console_log=/tmp/moist-xNsDdy/s6/tmp.z5OtoC2N8q
++ trap 'rm -f -- "$console_log"' EXIT
++ printf '%s\n' '[   63.187500] reboot: Restarting system'
+++ /tmp/moist-xNsDdy/s6/checkpoint/integrations/host/classify-agent-exit.sh 255 /tmp/moist-xNsDdy/s6/tmp.z5OtoC2N8q
++ [[ agent_rebooted_host == agent_rebooted_host ]]
+++ /tmp/moist-xNsDdy/s6/checkpoint/integrations/host/classify-agent-exit.sh 1 /tmp/moist-xNsDdy/s6/tmp.z5OtoC2N8q
++ [[ -z '' ]]
++ printf '%s\n' 'Connection to host closed.'
+++ /tmp/moist-xNsDdy/s6/checkpoint/integrations/host/classify-agent-exit.sh 255 /tmp/moist-xNsDdy/s6/tmp.z5OtoC2N8q
++ [[ -z '' ]]
++ printf '%s\n' '[ 121.044938] Out of memory: Killed process 1158 (claux) total-vm:4016828kB, anon-rss:1796480kB'
+++ /tmp/moist-xNsDdy/s6/checkpoint/integrations/host/classify-agent-exit.sh 137 /tmp/moist-xNsDdy/s6/tmp.z5OtoC2N8q
++ [[ guest_out_of_memory == guest_out_of_memory ]]
+++ /tmp/moist-xNsDdy/s6/checkpoint/integrations/host/classify-agent-exit.sh 1 /tmp/moist-xNsDdy/s6/tmp.z5OtoC2N8q
++ [[ -z '' ]]
++ printf '%s\n' oom-kill:constraint=NONE,task=codex,pid=42
+++ /tmp/moist-xNsDdy/s6/checkpoint/integrations/host/classify-agent-exit.sh 137 /tmp/moist-xNsDdy/s6/tmp.z5OtoC2N8q
++ [[ guest_out_of_memory == guest_out_of_memory ]]
++ rm -f -- /tmp/moist-xNsDdy/s6/tmp.z5OtoC2N8q

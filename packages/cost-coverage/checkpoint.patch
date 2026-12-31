@@ -1,0 +1,30 @@
+--- a/tests/test_core.py
++++ b/tests/test_core.py
+@@ -36,6 +36,27 @@
+ 
+ 
+ class FingerprintTests(unittest.TestCase):
++    def test_zero_and_missing_cost_have_different_coverage(self):
++        for amount, expected in [(0, 4), (None, 0)]:
++            with self.subTest(amount=amount):
++                client = FakeClient()
++                original = client.request
++
++                def request(path, body=None):
++                    response = original(path, body)
++                    if body is not None and response['status'] == 'ok':
++                        usage = response['data']['usage']
++                        if amount is None:
++                            del usage['cost']
++                        else:
++                            usage['cost'] = amount
++                    return response
++
++                client.request = request
++                report = collect(client, 'unknown/target', live=True)
++                self.assertEqual(report['reported_cost'], 0)
++                self.assertEqual(report['cost_reported_requests'], expected)
++
+     def test_metadata_only_never_calls_inference(self):
+         client=FakeClient()
+         report=collect(client,'unknown/target',['known/comparison'])

@@ -1,0 +1,22 @@
+https://crates.io/api/v1/crates/fukt 403
+https://registry.npmjs.org/fukt 404
+https://pypi.org/pypi/fukt/json 404
+.total=71
+hydenjohanna-stack/Fukt
+chrilleman/fukt
+https://crates.io/api/v1/crates/fuktd 403
+https://registry.npmjs.org/fuktd 404
+https://pypi.org/pypi/fuktd/json 404
+.total=1
+https://crates.io/api/v1/crates/fuktctl 403
+https://registry.npmjs.org/fuktctl 404
+https://pypi.org/pypi/fuktctl/json 404
+.total=0
+https://crates.io/api/v1/crates/fukt-worker 403
+https://registry.npmjs.org/fukt-worker 404
+https://pypi.org/pypi/fukt-worker/json 404
+.total=0
+https://index.crates.io/fu/kt/fukt 404
+https://index.crates.io/fu/kt/fuktd 404
+https://index.crates.io/fu/kt/fuktctl 404
+https://index.crates.io/fu/kt/fukt-worker 404

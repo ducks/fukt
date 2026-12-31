@@ -1,0 +1,65 @@
+Cycle 2.1 L · triager · one supervised local investigation
+2026-12-31 20:14:26 UTC began with date -u; cat operations/portfolio.md; cat operations/backlog.md; ls research/operations/cycles/L
+Confirmed exclusive assignment and scope. Commands below include UTC start and end to the second.
+$ date -u; grep -w 72 research/operations/cycles/issues.tsv; git -C ../llm-mux rev-parse HEAD; git -C ../llm-mux show f56698b3993c6faee369b3ecb2619277764a1175:src/process.rs | nl -ba | grep -B6 -A14 test_wait_for_child_output_no_pipes; date -u
+Thu Dec 31 20:14:32 UTC 2026
+https://github.com/ducks/llm-mux/issues/72	Fix cross-platform compatibility in test_wait_for_child_output_no_pipes
+f56698b3993c6faee369b3ecb2619277764a1175
+   303	        assert_eq!(stderr, "stderr");
+   304	        assert!(status.success());
+   305	    }
+   306	
+   307	    #[cfg(unix)]
+   308	    #[tokio::test]
+   309	    async fn test_wait_for_child_output_no_pipes() {
+   310	        let mut child = tokio::process::Command::new("true")
+   311	            .spawn()
+   312	            .expect("failed to spawn");
+   313	
+   314	        let result = wait_for_child_output(&mut child).await;
+   315	        assert!(result.is_ok());
+   316	        let (stdout, stderr, status) = result.unwrap();
+   317	        assert_eq!(stdout, "");
+   318	        assert_eq!(stderr, "");
+   319	        assert!(status.success());
+   320	    }
+   321	
+   322	    #[cfg(unix)]
+   323	    #[tokio::test]
+Thu Dec 31 20:14:32 UTC 2026
+exit 0
+$ date -u; git -C ../llm-mux blame -l -L307,310 f56698b3993c6faee369b3ecb2619277764a1175 -- src/process.rs; date -u
+Thu Dec 31 20:14:34 UTC 2026
+73dc1ddb68faca95ec2c79f2059f2efa7687656e (Jake Goldsborough 2026-02-14 13:32:28 -0800 307)     #[cfg(unix)]
+7f1cba2281a1a8049ec8b4bdfd553a06bc60a2bd (Jake Goldsborough 2026-02-14 12:49:45 -0800 308)     #[tokio::test]
+7f1cba2281a1a8049ec8b4bdfd553a06bc60a2bd (Jake Goldsborough 2026-02-14 12:49:45 -0800 309)     async fn test_wait_for_child_output_no_pipes() {
+7f1cba2281a1a8049ec8b4bdfd553a06bc60a2bd (Jake Goldsborough 2026-02-14 12:49:45 -0800 310)         let mut child = tokio::process::Command::new("true")
+Thu Dec 31 20:14:34 UTC 2026
+exit 0
+$ date -u; git -C ../llm-mux show --no-patch --format='%H %P %cI %s' 73dc1ddb68faca95ec2c79f2059f2efa7687656e; for revision in 73dc1ddb68faca95ec2c79f2059f2efa7687656e^ 73dc1ddb68faca95ec2c79f2059f2efa7687656e; do echo "$revision"; git -C ../llm-mux show "$revision:src/process.rs" | nl -ba | grep -B4 -A2 test_wait_for_child_output_no_pipes; done; date -u
+Thu Dec 31 20:14:39 UTC 2026
+73dc1ddb68faca95ec2c79f2059f2efa7687656e 7f1cba2281a1a8049ec8b4bdfd553a06bc60a2bd 2026-02-14T13:32:28-08:00 Address review feedback: Fix deadlock risk and cross-platform test compatibility
+73dc1ddb68faca95ec2c79f2059f2efa7687656e^
+   228	        assert!(status.success());
+   229	    }
+   230	
+   231	    #[tokio::test]
+   232	    async fn test_wait_for_child_output_no_pipes() {
+   233	        let mut child = tokio::process::Command::new("true")
+   234	            .spawn()
+73dc1ddb68faca95ec2c79f2059f2efa7687656e
+   220	    }
+   221	
+   222	    #[cfg(unix)]
+   223	    #[tokio::test]
+   224	    async fn test_wait_for_child_output_no_pipes() {
+   225	        let mut child = tokio::process::Command::new("true")
+   226	            .spawn()
+Thu Dec 31 20:14:39 UTC 2026
+exit 0
+
+Disposition at pin f56698b3993c6faee369b3ecb2619277764a1175
+#72 appears satisfied by its Unix guard option. In src/process.rs the parent test at 231–233 had only the Tokio attribute. Commit 73dc1ddb68faca95ec2c79f2059f2efa7687656e added cfg(unix) at 222. At the pin, line 307 guards the Tokio test at 308–309, excluding its true invocation at 310 on targets without unix. No patch recommended. Owner decides ticket disposition after independent verification.
+
+Limits
+Used local issue title and portfolio description only. No live issue check, external actions, compilation or Windows execution. Independent cfg check remains with auditor. No assessment of other tests or general Windows support.

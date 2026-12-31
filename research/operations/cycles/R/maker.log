@@ -1,0 +1,7 @@
+2026-12-31T20:11:06Z MIT license and scoped inputs reviewed. Pending independent and human review.
+cwd integrations/host. sed -n from ^console_log= to before ^probe_dir= in test-host-native.sh saved as isolated.sh. Red adds tests only, green adds classifier.
+red | timeout 120 bash -euc 'script_dir=$PWD; source isolated.sh'
+exit=1 elapsed=0.054s
+green | timeout 120 bash -euc 'script_dir=$PWD; source isolated.sh'
+exit=0 elapsed=0.087s
+7fa02fc692345c3e6e9b2c150ea3a9fd5daf9dce. First negative is task=codex-helper. Accept comma or line end with optional trailing whitespace. Space-separated further fields remain unsupported pending maintainer decision.

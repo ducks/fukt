@@ -1,0 +1,41 @@
+berth base 0 test_cross_product_correlation (__main__.Receipts.test_cross_product_correlation) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+OK
+
+berth checkpoint 0 test_cross_product_correlation (__main__.Receipts.test_cross_product_correlation) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.014s
+
+OK
+
+berth control 1 with self.assertRaises(ValueError, msg=field):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised : attempts
+
+----------------------------------------------------------------------
+Ran 1 test in 0.013s
+
+FAILED (failures=1)
+
+producer execution seconds 0.35569569701328874
+replaybook base 0 ook/tmp.MwI9ysKUcM
++ [[ guest_out_of_memory == guest_out_of_memory ]]
+++ /tmp/m2-0rlpmidf/replaybook/base/integrations/host/classify-agent-exit.sh 1 /tmp/m2-0rlpmidf/replaybook/tmp.MwI9ysKUcM
++ [[ -z '' ]]
++ rm -f -- /tmp/m2-0rlpmidf/replaybook/tmp.MwI9ysKUcM
+
+replaybook checkpoint 0 t=NONE,task=codex,pid=42
+++ /tmp/m2-0rlpmidf/replaybook/checkpoint/integrations/host/classify-agent-exit.sh 137 /tmp/m2-0rlpmidf/replaybook/tmp.8gr3vcTUCG
++ [[ guest_out_of_memory == guest_out_of_memory ]]
++ rm -f -- /tmp/m2-0rlpmidf/replaybook/tmp.8gr3vcTUCG
+
+replaybook control 1 ' oom-kill:constraint=NONE,task=codex,pid=42
+++ /tmp/m2-0rlpmidf/replaybook/control/integrations/host/classify-agent-exit.sh 137 /tmp/m2-0rlpmidf/replaybook/tmp.kIFqCw23vL
++ [[ '' == guest_out_of_memory ]]
++ rm -f -- /tmp/m2-0rlpmidf/replaybook/tmp.kIFqCw23vL
+
+producer execution seconds 0.060173389996634796

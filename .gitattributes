@@ -1,0 +1,5 @@
+# Preserve unified diff context lines and raw native diagnostic whitespace.
+*.patch -text whitespace=-blank-at-eol
+*.log -text whitespace=-blank-at-eol
+evidence/transfer/local/*-code.txt -text whitespace=-blank-at-eol
+evidence/m2/r8/context.md -text whitespace=-blank-at-eol

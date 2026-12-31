@@ -1,0 +1,31 @@
+--- a/tests/test_core.py
++++ b/tests/test_core.py
+@@ -57,6 +57,28 @@
+                 self.assertEqual(report['reported_cost'], 0)
+                 self.assertEqual(report['cost_reported_requests'], expected)
+ 
++    def test_mixed_cost_coverage(self):
++        client = FakeClient()
++        original = client.request
++        costs = iter([0.125, 0, None, None])
++
++        def request(path, body=None):
++            response = original(path, body)
++            if body is not None and response['status'] == 'ok':
++                usage = response['data']['usage']
++                cost = next(costs)
++                if cost is None:
++                    del usage['cost']
++                else:
++                    usage['cost'] = cost
++            return response
++
++        client.request = request
++        report = collect(client, 'unknown/target', live=True, workers=1)
++        self.assertCountEqual([r['http_status'] for r in report['probes']], [200] * 4 + [400] * 3)
++        self.assertEqual(report['reported_cost'], 0.125)
++        self.assertEqual(report['cost_reported_requests'], 2)
++
+     def test_metadata_only_never_calls_inference(self):
+         client=FakeClient()
+         report=collect(client,'unknown/target',['known/comparison'])

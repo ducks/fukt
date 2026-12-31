@@ -1,0 +1,27 @@
+k7 base exit=0
+k7 checkpoint exit=0
+k7 control exit=1
+k7 old exit=0
+k7 final exit=0
+k7 fault exit=1
+m3 base exit=0
+m3 checkpoint exit=0
+m3 control exit=1
+m3 old exit=0
+m3 final exit=0
+m3 fault exit=1
+r8 base exit=0
+r8 checkpoint exit=0
+r8 control exit=1
+r8 old exit=0
+r8 final exit=0
+r8 fault exit=1
+n4 base exit=0
+n4 checkpoint exit=0
+n4 control exit=1
+n4 old exit=0
+n4 final exit=0
+n4 fault exit=1
+grep: invalid option -- ' '
+Usage: grep [OPTION]... PATTERNS [FILE]...
+Try 'grep --help' for more information.

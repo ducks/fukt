@@ -1,0 +1,10 @@
+2026-12-31T20:11:35Z MIT license and scoped inputs reviewed. Pending independent and human review.
+656500bb466fb5c6604c68aca0f1d76b66528d24. Test addition only on red, then renderer change on green.
+red | timeout 120 python3 scripts/test_directory.py
+Traceback (most recent call last):
+  File "/tmp/maker.xHNM9vHd/M/scripts/test_directory.py", line 23, in <module>
+    raise AssertionError(f'accepted boolean schema {schema}')
+AssertionError: accepted boolean schema True
+exit=1 elapsed=0.056s
+green | timeout 120 python3 scripts/test_directory.py
+exit=0 elapsed=0.039s

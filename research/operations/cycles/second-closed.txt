@@ -1,0 +1,19 @@
+# Local portfolio backlog
+
+Last update 2026-12-31T20:15:27Z · [Cycle 1 closed](reports/one.md) · [Cycle 2 closed](reports/two.md) · Coordinator floor2
+
+At 20:14:06 UTC floor2 reserved the single cycle 2 slot exclusively for triager. Auditor independently verified after handoff. No slots remain available. Next step is human review.
+
+[Portfolio](portfolio.md) pins and limits apply. Operator brief §§16–17 authorizes supervised local work only. At 20:10:29 UTC floor1 reserved all three slots exclusively for maker. Inspector independently verified all three after maker handoff. Human review remains pending. No acceptance or external action is approved.
+
+| Order | Job | State | Reason and dependencies | Human decision |
+|---|---|---|---|---|
+| 1 | R replaybook | 1.1 pending human review · [inspector passed](../research/operations/cycles/R/inspector.log) · [maker log](../research/operations/cycles/R/maker.log) · [patch](../research/operations/cycles/R/change.patch) | False OOM attribution threatens benchmark results. Bound exit 137 task matches and verify preserved behavior with Bash and grep in the isolated console_log block. | Maintainer decides supported log delimiters. |
+| 2 | N noware | 1.2 pending human review · [inspector passed](../research/operations/cycles/N/inspector.log) · [maker log](../research/operations/cycles/N/maker.log) | Check published results before reuse. Python report tests, saved observations, source checks, invalid controls and identical report and CSV are required. Recover one comparison with units and scope. | Lead decides transferability. |
+| 3 | M majakka | 1.3 pending human review · [inspector passed](../research/operations/cycles/M/inspector.log) · [maker log](../research/operations/cycles/M/maker.log) · [patch](../research/operations/cycles/M/change.patch) | Invalid cached evidence can pass schema validation. Use Python directory tests to verify boolean rejection before writing and preserve numeric behavior, links and escaping. | Maintainer decides compatibility. |
+| 4 | L llm-mux #72 | 2.1 pending human review · [triager returned](../research/operations/cycles/L/triager.log) · [auditor passed](../research/operations/cycles/L/auditor.log) | Triager traced the Unix guard at src/process.rs line 307 to 73dc1ddb. Auditor confirmed Windows MSVC target cfg excludes this test. No patch proposed or Windows runtime claim. | Owner decides closure. |
+| 5 | C claux #51 | Blocked, unassigned | Requires owner reproduction, approved Windows environment, terminal version, single-key trace and Rust build with fake inputs. Effort unknown. | Owner supplies repro and approval is required before work. |
+
+L #25 stays upstream for Jake’s security review before automation. Other tickets are outside scope. Escalate irreversible choices to Jake.
+
+Each eligible probe is estimated under one CPU minute. Use reviewed fresh archives or Git reads and keep separate project evidence under [cycles](../research/operations/cycles/). One attempt per slot plus independent rerun. Stop on drift, failed gate or 120 seconds per test command.

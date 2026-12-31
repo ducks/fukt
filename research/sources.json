@@ -1,0 +1,322 @@
+[
+  {
+    "url": "https://github.com/poteto/how",
+    "commit": "b1ef42969ea7a2bb50aa26c2480274828a0385e7",
+    "paths": [
+      "skills/how/SKILL.md"
+    ],
+    "license": "MIT",
+    "accessed": "2026-12-31"
+  },
+  {
+    "url": "https://github.com/poteto/noodle",
+    "commit": "82d2921c52370f23f29086de81ccfb600939c037",
+    "paths": [
+      "loop/loop.go",
+      ".noodle.toml",
+      "README.md",
+      "loop/control_review.go"
+    ],
+    "license": "MIT",
+    "accessed": "2026-12-31"
+  },
+  {
+    "url": "https://github.com/poteto/brainmaxxing",
+    "commit": "ec4d8e43dee639d6f5d94aed3ca16af7b298ecfc",
+    "paths": [
+      ".agents/skills/reflect/SKILL.md",
+      ".agents/skills/ruminate/scripts/extract-conversations.py"
+    ],
+    "license": "MIT",
+    "accessed": "2026-12-31"
+  },
+  {
+    "url": "https://github.com/poteto/verification-skill-example",
+    "commit": "d5abe70d0d8c671672b6cef4069363f26c488feb",
+    "paths": [
+      ".cursor/skills/verify-atlas/SKILL.md",
+      "README.md"
+    ],
+    "license": "unknown",
+    "accessed": "2026-12-31"
+  },
+  {
+    "url": "https://github.com/cursor/plugins",
+    "commit": "6806285baa693aa11896f68bdb1b9d12d54ff779",
+    "paths": [
+      "pstack/skills/create-verification-skill/SKILL.md",
+      "pstack/skills/maintain-verification-skill/SKILL.md",
+      "pstack/LICENSE",
+      "pstack/README.md",
+      "pstack/skills/how/SKILL.md"
+    ],
+    "license": "MIT (pstack only)",
+    "accessed": "2026-12-31"
+  },
+  {
+    "url": "https://github.com/strongdm/attractor",
+    "commit": "fb57a55ed97372a27ac90102f436947e29f48426",
+    "paths": [
+      "attractor-spec.md"
+    ],
+    "license": "Apache-2.0",
+    "accessed": "2026-12-31"
+  },
+  {
+    "url": "https://github.com/OpenHands/OpenHands",
+    "commit": "0451ea0a9d616bdd23297fc439e4b4eed999dc8a",
+    "paths": [
+      "src/api/cloud/sandbox-service.api.ts",
+      "README.md",
+      "LICENSE"
+    ],
+    "license": "MIT",
+    "accessed": "2026-12-31"
+  },
+  {
+    "url": "https://github.com/SWE-agent/SWE-agent",
+    "commit": "3ea751c087f32b16e039a2233dd6eefecef325d5",
+    "paths": [
+      "sweagent/agent/agents.py"
+    ],
+    "license": "MIT",
+    "accessed": "2026-12-31"
+  },
+  {
+    "url": "https://github.com/actions/runner",
+    "commit": "55f52e57985ab40b2bce0e5747564787525abaae",
+    "paths": [
+      "src/Runner.Worker/JobRunner.cs"
+    ],
+    "license": "MIT",
+    "accessed": "2026-12-31"
+  },
+  {
+    "url": "https://github.com/buildkite/agent",
+    "commit": "53f9531218292c2c3dc04871d17be67e2aefe0ae",
+    "paths": [
+      "agent/job_runner.go"
+    ],
+    "license": "MIT",
+    "accessed": "2026-12-31"
+  },
+  {
+    "url": "https://github.com/temporalio/temporal",
+    "commit": "3d5633b060526deb3c357ed5158a7518b1004c45",
+    "paths": [
+      "service/matching/matching_engine.go"
+    ],
+    "license": "MIT",
+    "accessed": "2026-12-31"
+  },
+  {
+    "url": "https://github.com/dagger/dagger",
+    "commit": "3e4384dbdf859162dba46e7f586c13bfa8134309",
+    "paths": [
+      "core/container.go"
+    ],
+    "license": "Apache-2.0",
+    "accessed": "2026-12-31"
+  },
+  {
+    "url": "https://github.com/NixOS/nix",
+    "commit": "a8821cc7346955970803086a9345e8d8bae0b0b2",
+    "paths": [
+      "src/libstore/build/derivation-builder-impl.cc"
+    ],
+    "license": "LGPL-2.1",
+    "accessed": "2026-12-31"
+  },
+  {
+    "url": "https://github.com/bazelbuild/bazel",
+    "commit": "0f4e2ea46c0a8bdfdcf02b4bb6f6f624c89e205e",
+    "paths": [
+      "src/main/java/com/google/devtools/build/lib/remote/RemoteSpawnRunner.java"
+    ],
+    "license": "Apache-2.0",
+    "accessed": "2026-12-31"
+  },
+  {
+    "url": "https://github.com/buildbarn/bb-remote-execution",
+    "commit": "349ad1373da42775c61577871b7d4bd299e07a1a",
+    "paths": [
+      "pkg/builder/local_build_executor.go"
+    ],
+    "license": "Apache-2.0",
+    "accessed": "2026-12-31"
+  },
+  {
+    "url": "https://github.com/SWE-bench/SWE-bench",
+    "commit": "02e7a74ffd0b707aab73d203fe87bdc7c76afc8e",
+    "paths": [
+      "swebench/harness/run_evaluation.py"
+    ],
+    "license": "MIT",
+    "accessed": "2026-12-31"
+  },
+  {
+    "url": "https://github.com/itsmekeyan/open-factory",
+    "commit": "0b44aaf311e15a24b6a19bd5449ff7b6579e155e",
+    "paths": [
+      "plugins/pstack/hooks/session-start"
+    ],
+    "license": "MIT",
+    "accessed": "2026-12-31"
+  },
+  {
+    "url": "https://getmoist.dev/",
+    "accessed": "2026-12-31",
+    "kind": "web or API",
+    "commit": null
+  },
+  {
+    "url": "https://generalpurpose.design/",
+    "accessed": "2026-12-31",
+    "kind": "web or API",
+    "commit": null
+  },
+  {
+    "url": "https://scrapyard.getmoist.dev/",
+    "accessed": "2026-12-31",
+    "kind": "web or API",
+    "commit": null
+  },
+  {
+    "url": "https://api.github.com/users/ducks/repos?per_page=100",
+    "accessed": "2026-12-31",
+    "kind": "web or API",
+    "commit": null
+  },
+  {
+    "url": "https://api.github.com/repos/poteto/pstack",
+    "accessed": "2026-12-31",
+    "kind": "web or API",
+    "commit": null
+  },
+  {
+    "url": "https://api.github.com/repos/poteto/open-factory",
+    "accessed": "2026-12-31",
+    "kind": "web or API",
+    "commit": null
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=7_kbBlaCQ9k",
+    "accessed": "2026-12-31",
+    "kind": "web or API",
+    "commit": null
+  },
+  {
+    "url": "https://mwolf.dev/library/live-poteto-creator-of-pstack-on-shipping-1-000-s-of-pr-s-a-month-at-spacex/live-poteto-creator-of-pstack-on-shipping-1-000-s-of-pr-s-a-month-at-spacex",
+    "accessed": "2026-12-31",
+    "kind": "web or API",
+    "commit": null
+  },
+  {
+    "url": "https://poteto.github.io/noodle/getting-started",
+    "accessed": "2026-12-31",
+    "kind": "web or API",
+    "commit": null
+  },
+  {
+    "url": "https://factory.strongdm.ai/",
+    "accessed": "2026-12-31",
+    "kind": "web or API",
+    "commit": null
+  },
+  {
+    "url": "https://factory.strongdm.ai/techniques/dtu",
+    "accessed": "2026-12-31",
+    "kind": "web or API",
+    "commit": null
+  },
+  {
+    "url": "https://docs.factory.com/droid-exec/overview",
+    "accessed": "2026-12-31",
+    "kind": "web or API",
+    "commit": null
+  },
+  {
+    "url": "https://docs.factory.com/droid-cli/cli-reference",
+    "accessed": "2026-12-31",
+    "kind": "web or API",
+    "commit": null
+  },
+  {
+    "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments",
+    "accessed": "2026-12-31",
+    "kind": "web or API",
+    "commit": null
+  },
+  {
+    "url": "https://driftstudio.no/index.php/fuktpro/",
+    "accessed": "2026-12-31",
+    "kind": "web or API",
+    "commit": null
+  },
+  {
+    "url": "https://www.indiecon-festival.com/exhibitors/2026/fukt-magazine",
+    "accessed": "2026-12-31",
+    "kind": "web or API",
+    "commit": null
+  },
+  {
+    "url": "https://scrapyard.getmoist.dev/build-eider-0592019a52e6.html",
+    "accessed": "2026-12-31",
+    "kind": "web or API",
+    "commit": null
+  },
+  {
+    "url": "https://scrapyard.getmoist.dev/build-shared-network-infrastructure-c45a99930a4a.html",
+    "accessed": "2026-12-31",
+    "kind": "web or API",
+    "commit": null
+  },
+  {
+    "url": "https://scrapyard.getmoist.dev/build-urho-d550d71ee382.html",
+    "accessed": "2026-12-31",
+    "kind": "web or API",
+    "commit": null
+  },
+  {
+    "url": "https://scrapyard.getmoist.dev/build-wigeon-20d655ac3ef6.html",
+    "accessed": "2026-12-31",
+    "kind": "web or API",
+    "commit": null
+  },
+  {
+    "url": "https://buildkite.com/docs/pipelines/glossary",
+    "accessed": "2026-12-31",
+    "kind": "web",
+    "commit": null
+  },
+  {
+    "url": "https://nix.dev/tutorials/nixos/distributed-builds-setup.html",
+    "accessed": "2026-12-31",
+    "kind": "web",
+    "commit": null
+  },
+  {
+    "url": "https://docs.temporal.io/encyclopedia/event-history",
+    "accessed": "2026-12-31",
+    "kind": "web",
+    "commit": null
+  },
+  {
+    "url": "https://devel.docs.dagger.io/reference/glossary/",
+    "accessed": "2026-12-31",
+    "kind": "web",
+    "commit": null
+  },
+  {
+    "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+    "accessed": "2026-12-31",
+    "kind": "web",
+    "commit": null
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g",
+    "accessed": "2026-12-31",
+    "kind": "web",
+    "commit": null
+  }
+]

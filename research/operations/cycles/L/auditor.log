@@ -1,0 +1,116 @@
+Cycle 2.1 L · auditor · independent verification following triager handoff
+Started 2026-12-31 20:14:58 UTC. Read operations/{portfolio,backlog}.md, research/operations/protocol.md, L/triager.log and local issues.tsv. Initial lookup in research/operations for portfolio and backlog missed, corrected to operations before verification.
++ date -u
+Thu Dec 31 20:15:17 UTC 2026
++ pin=f56698b3993c6faee369b3ecb2619277764a1175
++ change=73dc1ddb68faca95ec2c79f2059f2efa7687656e
+++ git -C ../llm-mux rev-parse HEAD
++ test f56698b3993c6faee369b3ecb2619277764a1175 = f56698b3993c6faee369b3ecb2619277764a1175
++ git -C ../llm-mux merge-base --is-ancestor 73dc1ddb68faca95ec2c79f2059f2efa7687656e f56698b3993c6faee369b3ecb2619277764a1175
++ git -C ../llm-mux log -1 '--format=%H %P %s' 73dc1ddb68faca95ec2c79f2059f2efa7687656e
+73dc1ddb68faca95ec2c79f2059f2efa7687656e 7f1cba2281a1a8049ec8b4bdfd553a06bc60a2bd Address review feedback: Fix deadlock risk and cross-platform test compatibility
++ for rev in "$change^" "$change" "$pin"
++ git -C ../llm-mux cat-file blob '73dc1ddb68faca95ec2c79f2059f2efa7687656e^:src/process.rs'
++ nl -ba
++ grep -B4 -A2 'fn test_wait_for_child_output_no_pipes'
+   228	        assert!(status.success());
+   229	    }
+   230	
+   231	    #[tokio::test]
+   232	    async fn test_wait_for_child_output_no_pipes() {
+   233	        let mut child = tokio::process::Command::new("true")
+   234	            .spawn()
++ for rev in "$change^" "$change" "$pin"
++ git -C ../llm-mux cat-file blob 73dc1ddb68faca95ec2c79f2059f2efa7687656e:src/process.rs
++ nl -ba
++ grep -B4 -A2 'fn test_wait_for_child_output_no_pipes'
+   220	    }
+   221	
+   222	    #[cfg(unix)]
+   223	    #[tokio::test]
+   224	    async fn test_wait_for_child_output_no_pipes() {
+   225	        let mut child = tokio::process::Command::new("true")
+   226	            .spawn()
++ for rev in "$change^" "$change" "$pin"
++ git -C ../llm-mux cat-file blob f56698b3993c6faee369b3ecb2619277764a1175:src/process.rs
++ nl -ba
++ grep -B4 -A2 'fn test_wait_for_child_output_no_pipes'
+   305	    }
+   306	
+   307	    #[cfg(unix)]
+   308	    #[tokio::test]
+   309	    async fn test_wait_for_child_output_no_pipes() {
+   310	        let mut child = tokio::process::Command::new("true")
+   311	            .spawn()
++ git -C ../llm-mux blame -l -L307,307 f56698b3993c6faee369b3ecb2619277764a1175 -- src/process.rs
+73dc1ddb68faca95ec2c79f2059f2efa7687656e (Jake Goldsborough 2026-02-14 13:32:28 -0800 307)     #[cfg(unix)]
+++ rustup which rustc
++ compiler=/home/urho/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc
++ timeout 120 /home/urho/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc -vV
+rustc 1.100.1 (20ddd0171 2026-11-25)
+binary: rustc
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
+host: x86_64-unknown-linux-gnu
+release: 1.100.1
+LLVM version: 23.1.5
++ timeout 120 /home/urho/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --print cfg
+debug_assertions
+panic="unwind"
+target_abi=""
+target_arch="x86_64"
+target_endian="little"
+target_env="gnu"
+target_family="unix"
+target_feature="fxsr"
+target_feature="sse"
+target_feature="sse2"
+target_has_atomic="16"
+target_has_atomic="32"
+target_has_atomic="64"
+target_has_atomic="8"
+target_has_atomic="ptr"
+target_has_atomic_primitive_alignment="16"
+target_has_atomic_primitive_alignment="32"
+target_has_atomic_primitive_alignment="64"
+target_has_atomic_primitive_alignment="8"
+target_has_atomic_primitive_alignment="ptr"
+target_os="linux"
+target_pointer_width="64"
+target_vendor="unknown"
+unix
++ timeout 120 /home/urho/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin/rustc --print cfg --target x86_64-pc-windows-msvc
+debug_assertions
+panic="unwind"
+target_abi=""
+target_arch="x86_64"
+target_endian="little"
+target_env="msvc"
+target_family="windows"
+target_feature="cmpxchg16b"
+target_feature="fxsr"
+target_feature="sse"
+target_feature="sse2"
+target_feature="sse3"
+target_has_atomic="128"
+target_has_atomic="16"
+target_has_atomic="32"
+target_has_atomic="64"
+target_has_atomic="8"
+target_has_atomic="ptr"
+target_has_atomic_primitive_alignment="128"
+target_has_atomic_primitive_alignment="16"
+target_has_atomic_primitive_alignment="32"
+target_has_atomic_primitive_alignment="64"
+target_has_atomic_primitive_alignment="8"
+target_has_atomic_primitive_alignment="ptr"
+target_os="windows"
+target_pointer_width="64"
+target_vendor="pc"
+windows
++ date -u
+Thu Dec 31 20:15:17 UTC 2026
++ set +x
+All checks exited 0. Verification elapsed 54 ms.
+PASS at pin for #72 as described in the portfolio and local issue index. Parent lines 231–233 lack the guard. The ancestor adds cfg(unix) at 222 and blame traces line 307 to it. This gates the entire Tokio test at 308–309 including true at 310. Host cfg includes unix and the Windows MSVC target omits it. Recommend no patch. Owner decides closure.
+Scope limited to source history and compiler defaults. No build, Windows execution, live ticket check, sibling changes or general portability claim.

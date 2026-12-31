@@ -1,0 +1,11 @@
+--- a/model_fingerprint/core.py
++++ b/model_fingerprint/core.py
+@@ -193,7 +193,7 @@
+         if not isinstance(usage, dict) or not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
+             record['status'] = 'invalid_response'
+             return record
+-        record['usage'] = {key:usage[key] for key in CAPTURE_USAGE if finite_number(usage.get(key))}
++        record['usage'] = {key:usage[key] for key in CAPTURE_USAGE if finite_number(usage.get(key)) and (key != 'cost' or usage[key] != 0)}
+         choices = data.get('choices') or []
+         record['finish_reason'] = choices[0].get('finish_reason') if choices else None
+         record['returned_model'] = data.get('model')

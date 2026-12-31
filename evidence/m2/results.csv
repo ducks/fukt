@@ -1,0 +1,7 @@
+repo,condition,id,context_s,reproduction_s,through_verification_s,clean_s,audit_s,total_s,holds_on_faults,false_holds,total_tokens
+berth,C,k7,20,6,26,37,15,52,8,0,214073
+berth,B,m3,17,6,23,35,19,54,8,0,190142
+berth,A,r8,20,0,20,41,14,55,7,0,212818
+replaybook,C,n4,18,0,18,31,16,47,8,0,171735
+replaybook,A,s6,16,0,16,30,16,46,7,0,191157
+replaybook,B,t2,11,6,17,32,16,48,8,0,231608

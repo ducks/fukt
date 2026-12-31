@@ -1,0 +1,36 @@
+diff --git a/scripts/directory.py b/scripts/directory.py
+index 1d80049..a7029c6 100644
+--- a/scripts/directory.py
++++ b/scripts/directory.py
+@@ -20,7 +20,9 @@ footer = "</main></html>"
+ 
+ 
+ def render(doc, folder):
+-    if doc.get("schema") != 1 or not isinstance(doc.get("result"), list):
++    schema = doc.get("schema")
++    if (isinstance(schema, bool) or schema != 1
++            or not isinstance(doc.get("result"), list)):
+         raise ValueError("expected majakka search --json output")
+     folder.mkdir(mode=0o700)
+     links = []
+diff --git a/scripts/test_directory.py b/scripts/test_directory.py
+index c6c0d0c..397f8ac 100644
+--- a/scripts/test_directory.py
++++ b/scripts/test_directory.py
+@@ -12,3 +12,16 @@ with TemporaryDirectory() as tmp:
+     page = (out / 'listing-0.html').read_text()
+     assert '<script>' not in page and '&lt;script&gt;' in page
+     assert 'href="index.html"' in page and 'abc/x' in page
++
++    for schema in (True, False):
++        invalid = Path(tmp) / 'invalid'
++        try:
++            render(dict(schema=schema, result=[hit]), invalid)
++        except ValueError:
++            assert not invalid.exists()
++        else:
++            raise AssertionError(f'accepted boolean schema {schema}')
++
++    numeric = Path(tmp) / 'numeric'
++    render(dict(schema=1.0, result=[hit]), numeric)
++    assert (numeric / 'listing-0.html').read_text() == page

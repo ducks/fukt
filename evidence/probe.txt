@@ -1,0 +1,5 @@
+Verified 309 blobs in 37 project records
+Hatchery tagged example passes selected inbox bounds (4625 bytes)
+Seed Bank summary contains 76 distinct trial IDs
+Exact site URL matches 12/34
+Unmatched ['berth', 'fapper', 'generalpurpose.design', 'getmoist.dev', 'hatchery', 'jakegoldsborough.com', 'majakka', 'moist-research', 'noware', 'ollo', 'osmosis', 'pond-nix', 'replaybook-infra', 'replaybook-scenarios', 'scrapyard', 'scrapyard-site', 'specimen', 'tributary', 'trickle', 'unabridged', 'virshle', 'yhteys']

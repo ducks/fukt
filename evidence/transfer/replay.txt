@@ -1,0 +1,12 @@
+base 35 tests passed
+checkpoint 36 tests passed
+zero 36 tests expected failure test_zero_and_missing_cost_have_different_coverage
+east 37 tests passed
+east-drop-paid 37 tests expected failure test_mixed_cost_coverage
+west 37 tests passed
+west-drop-paid 37 tests expected failure test_mixed_costs_count_paid_and_free_responses
+baseline-code 37 tests expected failure test_mixed_cost_coverage
+package-code 37 tests expected failure test_mixed_cost_coverage
+substituted checkpoint rejected by SHA256SUMS
+drift 36 tests passed
+drift 36 tests expected failure test_zero_and_missing_cost_have_different_coverage

@@ -1,0 +1,50 @@
+[
+  {
+    "model": "qwen3:4b",
+    "created_at": "2026-12-31T19:15:08.054411852Z",
+    "done_reason": "length",
+    "eval_count": 1200,
+    "prompt_eval_count": 1724,
+    "total_duration": 88255584322,
+    "arm": "baseline",
+    "request_sha256": "e6fd6a4e445961e4855ddc908f84659508b9b0b4097f00121bffb573f02a6099",
+    "content_sha256": "dca1bca9e42eaa5590baa3884407776a8e0f050de1e667c8161b67433878612d",
+    "complete_python_fences": 0
+  },
+  {
+    "model": "qwen3:4b",
+    "created_at": "2026-12-31T19:16:46.658662883Z",
+    "done_reason": "length",
+    "eval_count": 1200,
+    "prompt_eval_count": 3329,
+    "total_duration": 98599116613,
+    "arm": "package",
+    "request_sha256": "924635db2fd1ee89a15412b8c94688951e1f13af3a9ed7988238b935402744a9",
+    "content_sha256": "fc02a0f3d25c6af979d554cad153adaaec853af95d31b8bf7e650c80d64741c7",
+    "complete_python_fences": 0
+  },
+  {
+    "model": "qwen3:4b",
+    "created_at": "2026-12-31T19:17:24.1491816Z",
+    "done_reason": "stop",
+    "eval_count": 494,
+    "prompt_eval_count": 3371,
+    "total_duration": 111459370253,
+    "arm": "package-code",
+    "request_sha256": "f5720126d3368177cdddd3ca0fb01ccd0217e6989fe6b42dd5da27cba4cc4f9e",
+    "content_sha256": "d91e0186a46381923dfe8758d94eaefe15ce03d6e4d56dcd552f505d6d27c5d0",
+    "complete_python_fences": null
+  },
+  {
+    "model": "qwen3:4b",
+    "created_at": "2026-12-31T19:18:40.385919312Z",
+    "done_reason": "length",
+    "eval_count": 1200,
+    "prompt_eval_count": 1767,
+    "total_duration": 76231770194,
+    "arm": "baseline-code",
+    "request_sha256": "6f27ecd79bcbf1e1cbe552b926dd2d1eccaa8803e6dd0a5bf53b16e27e269512",
+    "content_sha256": "8629de06c31c062f90c2da765f94e9c3cfed0c87648fcf3c1c57490350fadbb6",
+    "complete_python_fences": null
+  }
+]

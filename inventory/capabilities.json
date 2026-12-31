@@ -1,0 +1,608 @@
+[
+  {
+    "name": "Project registration",
+    "status": "PARTIAL",
+    "owners": [
+      "getmoist.dev"
+    ],
+    "decision": "Configure",
+    "burden": "L/L",
+    "rationale": "Catalogue IDs resolve URLs but omit permitted revisions and operations. Maintain an operator allowlist separately.",
+    "evidence": {
+      "getmoist.dev": "data/projects.json"
+    }
+  },
+  {
+    "name": "Task specification",
+    "status": "EXISTING",
+    "owners": [
+      "claux",
+      "arf",
+      "osmosis"
+    ],
+    "decision": "Reuse unchanged",
+    "burden": "L/L",
+    "rationale": "Spec context and ContextBundle already carry acceptance and scope.",
+    "evidence": {
+      "claux": "src/managed/verification.rs",
+      "arf": "src/lib.rs",
+      "osmosis": "crates/bridge-protocol/src/lib.rs"
+    }
+  },
+  {
+    "name": "Task decomposition",
+    "status": "COMPOSABLE",
+    "owners": [
+      "arf",
+      "sdd"
+    ],
+    "decision": "Compose",
+    "burden": "L/L",
+    "rationale": "Human orders scoped specs and attaches skill checks.",
+    "evidence": {
+      "arf": "src/lib.rs",
+      "sdd": "skills/codebase-foundation/SKILL.md"
+    }
+  },
+  {
+    "name": "Dependency management",
+    "status": "EXISTING",
+    "owners": [
+      "arf",
+      "llm-mux"
+    ],
+    "decision": "Reuse unchanged",
+    "burden": "L/L",
+    "rationale": "Roadmap depends_on records ordering. Review runtime step mapping.",
+    "evidence": {
+      "arf": "src/lib.rs",
+      "llm-mux": "src/config/workflow.rs"
+    }
+  },
+  {
+    "name": "Scheduling",
+    "status": "PARTIAL",
+    "owners": [
+      "ollo",
+      "pond-nix"
+    ],
+    "decision": "Defer",
+    "burden": "L/M",
+    "rationale": "Timers and CI triggers lack demonstrated joint capacity control. Manual slot suffices.",
+    "evidence": {
+      "ollo": "src/schedule.rs",
+      "pond-nix": "services/woodpecker.nix"
+    }
+  },
+  {
+    "name": "Worker registration",
+    "status": "PARTIAL",
+    "owners": [
+      "hatchery",
+      "scrapyard",
+      "pond-nix"
+    ],
+    "decision": "Configure",
+    "burden": "L/M",
+    "rationale": "Reviewed intake and a CI agent exist. Require a separate current operator grant.",
+    "evidence": {
+      "hatchery": "src/registration.rs",
+      "scrapyard": "src/hatchery.rs",
+      "pond-nix": "services/woodpecker.nix"
+    }
+  },
+  {
+    "name": "Hardware discovery",
+    "status": "EXISTING",
+    "owners": [
+      "hatchery",
+      "nixify",
+      "replaybook-hardware-explorer"
+    ],
+    "decision": "Reuse unchanged",
+    "burden": "L/L",
+    "rationale": "Report captures CPU, storage, NICs and accelerators. Prefer Hatchery over migration drafts.",
+    "evidence": {
+      "hatchery": "src/collect.rs",
+      "nixify": "src/hardware.rs",
+      "replaybook-hardware-explorer": "schemas/community-result-v1.json"
+    }
+  },
+  {
+    "name": "Capability-based dispatch",
+    "status": "MISSING",
+    "owners": [
+      "hatchery",
+      "scrapyard",
+      "ollo"
+    ],
+    "decision": "Defer",
+    "burden": "H/H",
+    "rationale": "No inspected path matched current authorized workers to these requirements. Start with manual matching.",
+    "evidence": {
+      "hatchery": "src/inventory.rs",
+      "scrapyard": "src/observations.rs",
+      "ollo": "src/schedule.rs"
+    }
+  },
+  {
+    "name": "Model selection",
+    "status": "DUPLICATED",
+    "owners": [
+      "claux",
+      "llm-mux",
+      "highinference"
+    ],
+    "decision": "Configure",
+    "burden": "L/L",
+    "rationale": "Use the chosen runner's model ID and keep catalogue discovery advisory.",
+    "evidence": {
+      "claux": "src/managed.rs",
+      "llm-mux": "src/config/workflow.rs",
+      "highinference": "src/discovery.rs"
+    }
+  },
+  {
+    "name": "Provider routing",
+    "status": "DUPLICATED",
+    "owners": [
+      "claux",
+      "llm-mux",
+      "replaybook"
+    ],
+    "decision": "Reuse unchanged",
+    "burden": "L/M",
+    "rationale": "Select a single route per attempt to avoid nested retries and price ambiguity.",
+    "evidence": {
+      "claux": "src/api/provider.rs",
+      "llm-mux": "src/backend_executor/http_backend.rs",
+      "replaybook": "integrations/host/run-claux.sh"
+    }
+  },
+  {
+    "name": "Agent execution",
+    "status": "DUPLICATED",
+    "owners": [
+      "claux",
+      "osmosis",
+      "replaybook",
+      "agents-of-empires"
+    ],
+    "decision": "Reuse unchanged",
+    "burden": "L/M",
+    "rationale": "Native one-shot, Codex worker and benchmark adapters already invoke agents.",
+    "evidence": {
+      "claux": "src/managed.rs",
+      "osmosis": "crates/bridge-adapter-codex/src/worker.rs",
+      "replaybook": "integrations/host/adapters/codex.sh",
+      "agents-of-empires": "crates/agent/src/command.rs"
+    }
+  },
+  {
+    "name": "Session persistence",
+    "status": "DUPLICATED",
+    "owners": [
+      "claux",
+      "osmosis",
+      "ollo"
+    ],
+    "decision": "Reuse unchanged",
+    "burden": "L/M",
+    "rationale": "Retain runner-owned archives and references without synchronizing stores.",
+    "evidence": {
+      "claux": "src/session.rs",
+      "osmosis": "crates/bridge-store/src/lib.rs",
+      "ollo": "src/store.rs"
+    }
+  },
+  {
+    "name": "Context management",
+    "status": "EXISTING",
+    "owners": [
+      "osmosis"
+    ],
+    "decision": "Reuse unchanged",
+    "burden": "L/L",
+    "rationale": "ContextBundle distinguishes authorized objectives and reference material.",
+    "evidence": {
+      "osmosis": "crates/bridge-protocol/src/lib.rs"
+    }
+  },
+  {
+    "name": "Repository isolation",
+    "status": "PARTIAL",
+    "owners": [
+      "ollo",
+      "claux"
+    ],
+    "decision": "Configure",
+    "burden": "M/H",
+    "rationale": "Constrained Cargo sandbox exists. Require disposable containment for broader tasks.",
+    "evidence": {
+      "ollo": "src/patch_verify.rs",
+      "claux": "src/command_sandbox.rs"
+    }
+  },
+  {
+    "name": "Workspace provisioning",
+    "status": "COMPOSABLE",
+    "owners": [
+      "claux",
+      "virshle",
+      "replaybook",
+      "pond-nix"
+    ],
+    "decision": "Compose",
+    "burden": "M/M",
+    "rationale": "Operator can allocate a separate guest and pinned checkout. Cross-tool automation unproven.",
+    "evidence": {
+      "claux": "src/managed.rs",
+      "virshle": "virshle_cli/src/lib.rs",
+      "replaybook": "src/runner.rs",
+      "pond-nix": "services/woodpecker.nix"
+    }
+  },
+  {
+    "name": "Secret handling",
+    "status": "PARTIAL",
+    "owners": [
+      "pond-nix",
+      "replaybook"
+    ],
+    "decision": "Configure",
+    "burden": "M/H",
+    "rationale": "Private env files exist but agent exposure is possible. Broker narrow credentials outside guests.",
+    "evidence": {
+      "pond-nix": "services/woodpecker.nix",
+      "replaybook": "skills/replaybook-add-harness/references/contract.md"
+    }
+  },
+  {
+    "name": "Network policy",
+    "status": "PARTIAL",
+    "owners": [
+      "ollo",
+      "replaybook-infra"
+    ],
+    "decision": "Configure",
+    "burden": "M/H",
+    "rationale": "Namespace separation is profile-specific. Verify egress denial for each guest.",
+    "evidence": {
+      "ollo": "src/patch_verify.rs",
+      "replaybook-infra": "worker/nixos.nix"
+    }
+  },
+  {
+    "name": "Resource limits",
+    "status": "PARTIAL",
+    "owners": [
+      "ollo"
+    ],
+    "decision": "Configure",
+    "burden": "M/M",
+    "rationale": "Worker cgroups need a delegated parent. Verify limits and process-tree teardown.",
+    "evidence": {
+      "ollo": "src/worker_cgroup.rs"
+    }
+  },
+  {
+    "name": "Cost accounting",
+    "status": "PARTIAL",
+    "owners": [
+      "claux",
+      "llm-mux",
+      "roi"
+    ],
+    "decision": "Adapt",
+    "burden": "M/M",
+    "rationale": "Nullable usage and run times need task linkage and billing reconciliation.",
+    "evidence": {
+      "claux": "src/cost.rs",
+      "llm-mux": "src/run_ledger.rs",
+      "roi": "crates/roi-core/src/event.rs"
+    }
+  },
+  {
+    "name": "Runtime verification",
+    "status": "EXISTING",
+    "owners": [
+      "tributary",
+      "berth",
+      "trickle"
+    ],
+    "decision": "Reuse unchanged",
+    "burden": "L/M",
+    "rationale": "PTY, fault and federation probes exercise behavior within their own conditions.",
+    "evidence": {
+      "tributary": "tests/terminal.py",
+      "berth": "src/fault.rs",
+      "trickle": "tests/interoperability/lab.py"
+    }
+  },
+  {
+    "name": "Test execution",
+    "status": "EXISTING",
+    "owners": [
+      "claux",
+      "berth",
+      "sdd"
+    ],
+    "decision": "Reuse unchanged",
+    "burden": "L/L",
+    "rationale": "Named Make targets wrap checks. Review recipes at the pinned revision.",
+    "evidence": {
+      "claux": "src/managed/verification.rs",
+      "berth": "Makefile",
+      "sdd": "Makefile"
+    }
+  },
+  {
+    "name": "Artifact collection",
+    "status": "EXISTING",
+    "owners": [
+      "osmosis",
+      "agents-of-empires"
+    ],
+    "decision": "Reuse unchanged",
+    "burden": "L/M",
+    "rationale": "Native artifact IDs and match digests exist.",
+    "evidence": {
+      "osmosis": "crates/bridge-store/src/lib.rs",
+      "agents-of-empires": "crates/controller/src/provenance.rs"
+    }
+  },
+  {
+    "name": "Evidence preservation",
+    "status": "PARTIAL",
+    "owners": [
+      "claux",
+      "agents-of-empires",
+      "osmosis",
+      "replaybook"
+    ],
+    "decision": "Compose",
+    "burden": "M/M",
+    "rationale": "Claux records attempts, fingerprints and check files. Link independent rerun and human decision outside the worker.",
+    "evidence": {
+      "claux": "src/managed/verification.rs",
+      "agents-of-empires": "crates/controller/src/provenance.rs",
+      "osmosis": "crates/bridge-store/src/lib.rs",
+      "replaybook": "integrations/host/run-claux.sh"
+    }
+  },
+  {
+    "name": "Review",
+    "status": "COMPOSABLE",
+    "owners": [
+      "claux",
+      "osmosis",
+      "arf"
+    ],
+    "decision": "Compose",
+    "burden": "L/L",
+    "rationale": "Human can compare a complete change list and artifact references to acceptance criteria.",
+    "evidence": {
+      "claux": "src/tools/task_report.rs",
+      "osmosis": "crates/bridge-protocol/src/lib.rs",
+      "arf": "src/lib.rs"
+    }
+  },
+  {
+    "name": "Approval",
+    "status": "PARTIAL",
+    "owners": [
+      "ollo",
+      "osmosis"
+    ],
+    "decision": "Compose",
+    "burden": "L/M",
+    "rationale": "Native decisions cover particular actions. Preserve distinct human release authority.",
+    "evidence": {
+      "ollo": "src/patch_promote.rs",
+      "osmosis": "crates/bridge-protocol/src/approvals.rs"
+    }
+  },
+  {
+    "name": "Release",
+    "status": "DUPLICATED",
+    "owners": [
+      "claux",
+      "sdd",
+      "getmoist.dev"
+    ],
+    "decision": "Configure",
+    "burden": "L/M",
+    "rationale": "Release targets have incompatible side effects. Select local preparation by inspection.",
+    "evidence": {
+      "claux": "Makefile",
+      "sdd": "Makefile",
+      "getmoist.dev": "Makefile"
+    }
+  },
+  {
+    "name": "Deployment",
+    "status": "EXISTING",
+    "owners": [
+      "pond-nix"
+    ],
+    "decision": "Reuse unchanged",
+    "burden": "L/H",
+    "rationale": "Explicit deploy scripts belong to operators. Exclude from agent grants.",
+    "evidence": {
+      "pond-nix": "scripts/deploy.sh"
+    }
+  },
+  {
+    "name": "Rollback",
+    "status": "PARTIAL",
+    "owners": [
+      "pond-nix",
+      "trickle"
+    ],
+    "decision": "Defer",
+    "burden": "M/H",
+    "rationale": "Service recovery and restore drills are specific to their data. Require rehearsals before deployment.",
+    "evidence": {
+      "pond-nix": "scripts/restore-drill.sh",
+      "trickle": "src/recovery.rs"
+    }
+  },
+  {
+    "name": "Observability",
+    "status": "PARTIAL",
+    "owners": [
+      "claux",
+      "llm-mux",
+      "agents-of-empires"
+    ],
+    "decision": "Compose",
+    "burden": "L/M",
+    "rationale": "Ledger and trajectories lack common attempt identity. Cross-reference native IDs.",
+    "evidence": {
+      "claux": "src/managed.rs",
+      "llm-mux": "src/run_ledger.rs",
+      "agents-of-empires": "crates/controller/src/trajectory.rs"
+    }
+  },
+  {
+    "name": "Failure recovery",
+    "status": "EXISTING",
+    "owners": [
+      "claux",
+      "osmosis",
+      "ollo"
+    ],
+    "decision": "Reuse unchanged",
+    "burden": "L/M",
+    "rationale": "Reconciliation states preserve ambiguity. Keep retries operator-driven.",
+    "evidence": {
+      "claux": "src/managed.rs",
+      "osmosis": "crates/bridge-protocol/src/lib.rs",
+      "ollo": "src/store.rs"
+    }
+  },
+  {
+    "name": "Institutional memory",
+    "status": "COMPOSABLE",
+    "owners": [
+      "arf",
+      "osmosis",
+      "sdd"
+    ],
+    "decision": "Compose",
+    "burden": "L/L",
+    "rationale": "Persist decisions and open questions in reviewed plans and context.",
+    "evidence": {
+      "arf": "src/lib.rs",
+      "osmosis": "crates/bridge-protocol/src/lib.rs",
+      "sdd": "skills/codebase-foundation/SKILL.md"
+    }
+  },
+  {
+    "name": "Skill distribution",
+    "status": "EXISTING",
+    "owners": [
+      "skillz"
+    ],
+    "decision": "Configure",
+    "burden": "L/M",
+    "rationale": "Installer selects source subtrees. Review content and pin revisions before copying.",
+    "evidence": {
+      "skillz": "src/install.rs"
+    }
+  },
+  {
+    "name": "Skill improvement",
+    "status": "PARTIAL",
+    "owners": [
+      "sdd",
+      "skillz"
+    ],
+    "decision": "Extend an existing project",
+    "burden": "M/M",
+    "rationale": "Add demonstrated failure controls to SDD and review skill changes before redistribution.",
+    "evidence": {
+      "sdd": "docs/evidence/foundation/worker-controls.json",
+      "skillz": "src/update.rs"
+    }
+  },
+  {
+    "name": "Research publishing",
+    "status": "EXISTING",
+    "owners": [
+      "moist-research",
+      "roi"
+    ],
+    "decision": "Reuse unchanged",
+    "burden": "L/M",
+    "rationale": "Stage reviewed reports using the existing research site.",
+    "evidence": {
+      "moist-research": "scripts/projects.py",
+      "roi": "crates/roi-analysis/src/report.rs"
+    }
+  },
+  {
+    "name": "Design conformance",
+    "status": "PARTIAL",
+    "owners": [
+      "generalpurpose.design",
+      "getmoist.dev",
+      "specimen"
+    ],
+    "decision": "Compose",
+    "burden": "L/M",
+    "rationale": "Site checks and captures support review. Fukt typography and licensing require human inspection.",
+    "evidence": {
+      "generalpurpose.design": "scripts/screens.cjs",
+      "getmoist.dev": "tests/browser/site.spec.mjs",
+      "specimen": "clients/conformance.py"
+    }
+  },
+  {
+    "name": "Live worker availability",
+    "status": "UNVERIFIED",
+    "owners": [
+      "scrapyard-site",
+      "hatchery"
+    ],
+    "decision": "Defer",
+    "burden": "M/M",
+    "rationale": "Published parts and sample reports have no live lease or readiness proof.",
+    "evidence": {
+      "scrapyard-site": "index.html",
+      "hatchery": "examples/tagged.json"
+    }
+  },
+  {
+    "name": "Energy accounting",
+    "status": "UNVERIFIED",
+    "owners": [
+      "hatchery",
+      "scrapyard",
+      "noware"
+    ],
+    "decision": "Defer",
+    "burden": "M/M",
+    "rationale": "No calibrated per-attempt meter trace found. Do not infer consumption from PSU ratings.",
+    "evidence": {
+      "hatchery": "src/benchmark.rs",
+      "scrapyard": "src/observations.rs",
+      "noware": "harness/study.py"
+    }
+  },
+  {
+    "name": "Fukt-owned scheduler",
+    "status": "NOT_REQUIRED",
+    "owners": [
+      "ollo",
+      "pond-nix"
+    ],
+    "decision": "Reject",
+    "burden": "H/H",
+    "rationale": "One supervised task needs no queue service. Reconsider only after observed contention.",
+    "evidence": {
+      "ollo": "src/schedule.rs",
+      "pond-nix": "services/woodpecker.nix"
+    }
+  }
+]

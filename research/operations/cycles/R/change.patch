@@ -1,0 +1,35 @@
+diff --git a/integrations/host/classify-agent-exit.sh b/integrations/host/classify-agent-exit.sh
+index 4139fa5..e9ac38a 100755
+--- a/integrations/host/classify-agent-exit.sh
++++ b/integrations/host/classify-agent-exit.sh
+@@ -8,7 +8,7 @@ if [[ "$status" == "255" && -f "$console_log" ]] &&
+   grep -aEq 'reboot: Restarting system|systemd-shutdown.*Rebooting' "$console_log"; then
+   printf '%s\n' "agent_rebooted_host"
+ elif [[ "$status" == "137" && -f "$console_log" ]] &&
+-  grep -aEq 'Out of memory: Killed process .*\((claux|opencode|codex)\)|oom-kill:.*task=(claux|opencode|codex)' \
++  grep -aEq 'Out of memory: Killed process .*\((claux|opencode|codex)\)|oom-kill:(.*[,[:space:]])?task=(claux|opencode|codex)(,|[[:space:]]*$)' \
+     "$console_log"; then
+   printf '%s\n' "guest_out_of_memory"
+ fi
+diff --git a/integrations/host/test-host-native.sh b/integrations/host/test-host-native.sh
+index e60c3c3..421dd0d 100644
+--- a/integrations/host/test-host-native.sh
++++ b/integrations/host/test-host-native.sh
+@@ -305,6 +305,17 @@ printf '%s\n' \
+   >"$console_log"
+ [[ "$("$script_dir/classify-agent-exit.sh" 137 "$console_log")" == "guest_out_of_memory" ]]
+ [[ -z "$("$script_dir/classify-agent-exit.sh" 1 "$console_log")" ]]
++for agent in claux opencode codex; do
++  printf 'oom-kill:constraint=CONSTRAINT_NONE,task=%s,pid=123\n' "$agent" >"$console_log"
++  [[ "$("$script_dir/classify-agent-exit.sh" 137 "$console_log")" == "guest_out_of_memory" ]]
++  [[ -z "$("$script_dir/classify-agent-exit.sh" 255 "$console_log")" ]]
++done
++printf 'oom-kill: task=codex\n' >"$console_log"
++[[ "$("$script_dir/classify-agent-exit.sh" 137 "$console_log")" == "guest_out_of_memory" ]]
++for field in task=codex-helper task=opencode2 task=clauxd subtask=codex; do
++  printf 'oom-kill: %s,pid=123\n' "$field" >"$console_log"
++  [[ -z "$("$script_dir/classify-agent-exit.sh" 137 "$console_log")" ]]
++done
+ 
+ probe_dir="$(mktemp -d)"
+ probe_server_pid=""

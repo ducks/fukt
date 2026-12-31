@@ -1,0 +1,66 @@
+Cycle 1 / Inspector / N
+Independent local rerun from Fukt root. Reviewed pinned MIT license, file modes, fixture data, test bodies and dependencies before execution. No maker logs used.
+Bash commands
+set -euo pipefail
+umask 077
+date -u --iso-8601=ns
+test "$(git -C ../noware rev-parse HEAD)" = e97f530c4907f2101bb7ee921e201eefe09aca64
+tmp=$(mktemp -d /tmp/inspect-N.XXXXXXXX)
+echo "$tmp"
+git -C ../noware archive e97f530c4907f2101bb7ee921e201eefe09aca64 LICENSE deploy/report.py deploy/test_report.py deploy/results deploy/PROTOCOL.md deploy/lab/guest.py deploy/run.py deploy/vm.nix harness/core.py recipes/archive.py scale/prepare.py tests/control.rs workload/src/main.rs | tar -xf - -C "$tmp"
+cd "$tmp"
+export TMPDIR="$PWD"
+unset PYTHONPATH PYTHONOPTIMIZE BASH_ENV
+export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
+
+time timeout 120 python3 -m unittest -v deploy.test_report
+time timeout 120 python3 - <<'RAW'
+import json
+from decimal import Decimal
+with open("deploy/results/trials.jsonl") as src:
+    rows = list(map(json.loads, src))
+assert len(rows) == 162
+for lane, target in (("switch","3032.62"), ("remote","3886.34")):
+    group = sorted((r["block"],r["deploy"]["elapsed_ns"]) for r in rows
+                   if r["phase"] == "repeat" and r["lane"] == lane)
+    assert [b for b,t in group] == [0,1,2]
+    ms = Decimal(sorted(t for b,t in group)[1]) / 1000000
+    print(lane, "(block, ns)", group, "median ms", ms)
+    assert round(ms,2) == Decimal(target)
+RAW
+date -u --iso-8601=ns
+
+Output
+2026-12-31T20:12:33,416081579+00:00
+/tmp/inspect-N.1mFV6VpQ
+test_failed_control (deploy.test_report.Deployment.test_failed_control) ... ok
+test_invalid_time (deploy.test_report.Deployment.test_invalid_time) ... ok
+test_reject_incomplete_and_mixed (deploy.test_report.Deployment.test_reject_incomplete_and_mixed) ... ok
+test_replay (deploy.test_report.Deployment.test_replay) ... ok
+test_rollback (deploy.test_report.Deployment.test_rollback) ... ok
+test_sources (deploy.test_report.Deployment.test_sources) ... ok
+test_wrong_config (deploy.test_report.Deployment.test_wrong_config) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.021s
+
+OK
+
+real	0m0.089s
+user	0m0.068s
+sys	0m0.020s
+switch (block, ns) [(0, 3032624537), (1, 2940837452), (2, 3490946754)] median ms 3032.624537
+remote (block, ns) [(0, 3597011910), (1, 4417664255), (2, 3886341420)] median ms 3886.34142
+
+real	0m0.026s
+user	0m0.018s
+sys	0m0.007s
+2026-12-31T20:12:33,538150566+00:00
+exit=0
+
+Scope and security
+Pinned saved run deploy-d124902510c544d7b1b98be616ff174a only. The nine manifest paths are local files read for hashes. No guest, runner, VM, service or network started. Report regeneration used a temporary directory and negative controls modified temporary or in-memory inputs.
+Acceptance evidence
+Seven tests passed including source checks, byte-identical REPORT.md and summary.csv, rejection of failed status, invalid failure exit, timing, rollback, configuration, incomplete, mixed, reordered and duplicated data. Independent middle values from raw repeat rows round to 3032.62 ms local and 3886.34 ms remote. These match the unchanged deployment cells. The SSH route includes peer dispatch. Both exclude invocation and verification.
+Gap and disposition
+Recommend review for reuse as a saved-run observation only. Three shuffled blocks on a two-vCPU target with one SSH peer and prebuilt systems provide no fresh VM evidence or isolated estimate of SSH overhead. Lead decides transferability. No acceptance or publication.
